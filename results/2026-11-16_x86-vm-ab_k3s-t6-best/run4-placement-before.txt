@@ -1,0 +1,2 @@
+x86-vm-b Running
+x86-vm-a Running

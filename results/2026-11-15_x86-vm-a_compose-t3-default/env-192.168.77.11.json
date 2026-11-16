@@ -1,0 +1,9 @@
+{"host":"x86-vm-a","date":"2026-11-15T21:29:50Z","kernel":"6.8.0-147-generic","os":"Ubuntu 24.04.5 LTS",
+ "nproc":2,"mem_total_kb":4009268,"cgroup":"cgroup2fs",
+ "swap_kb":0,
+ "cpu":"Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+ "docker":"29.9.3","compose":"5.7.1",
+ "docker_rollout":"docker-rollout version v0.12",
+ "k3s":"","kubeadm":"","kubelet":"",
+ "containerd":"containerd containerd v2.4.2 b7a25261e029d68978bbf290df0a62fc819b3c51","k3s_exec":"",
+ "images":"bw/app:v2 c2919f04fbc3 sha256:c2919f04fbc3f7563f401a3e28297e3be7a9fc6af78601a24290425142e86735;bw/app:v1 372a9e0d7720 sha256:372a9e0d77204eb5034abe20a95a119a0fa798452a3ecfd8de9603414c82f12b;traefik:v3.7.19 aa942a00bce0 sha256:aa942a00bce033c909bf1f7e861d93761be4b31a035f10d2410d33e38a8f41cf;postgres:18.1 1090bc3a8ccf sha256:1090bc3a8ccfb0b55f78a494d76f8d603434f7e4553543d6e807bc7bd6bbd17f;"}

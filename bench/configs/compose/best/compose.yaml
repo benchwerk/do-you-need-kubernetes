@@ -1,0 +1,54 @@
+# Compose, best-effort tier: what the docs and practitioners recommend for updates without failed requests.
+# Health checks; Traefik in front (routes only to healthy containers); updates with docker-rollout:
+#   docker rollout app --env-file ... --pre-stop-hook "touch /tmp/drain && sleep 5"
+# docker-rollout needs the service without `ports` and `container_name` (its README); Traefik holds the port.
+services:
+  db:
+    image: ${POSTGRES_IMAGE}
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: bench
+    volumes:
+      - pgdata:/var/lib/postgresql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "bench"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  proxy:
+    image: ${TRAEFIK_IMAGE}
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:8080
+    ports:
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped
+
+  app:
+    image: bw/app:${APP_TAG:-v1}
+    environment:
+      DATABASE_URL: postgresql://bench:bench@db:5432/bench
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.app.rule=PathPrefix(`/`)
+      - traefik.http.routers.app.entrypoints=web
+      - traefik.http.services.app.loadbalancer.server.port=8080
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=1).status == 200 else 1)"]
+      interval: 1s
+      timeout: 1s
+      retries: 2
+      start_period: 5s
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:

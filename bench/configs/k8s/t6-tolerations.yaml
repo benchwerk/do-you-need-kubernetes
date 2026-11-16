@@ -1,0 +1,8 @@
+# T6 tuned variant only: move pods off an unreachable node after 30 s instead of the default 300 s.
+# Applied with: kubectl -n bench patch deployment app --patch-file configs/k8s/t6-tolerations.yaml
+spec:
+  template:
+    spec:
+      tolerations:
+        - {key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute, tolerationSeconds: 30}
+        - {key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute, tolerationSeconds: 30}

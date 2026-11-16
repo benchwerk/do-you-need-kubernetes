@@ -1,0 +1,11 @@
+# T6 only (machine dies): the app on x86-vm-b, its database on x86-vm-a (configs/compose/default with the app
+# service stopped there, port 5432 published by remote-db/compose.yaml). Compose has no notion of a second machine:
+# when vm-b dies, nothing starts the app anywhere else. Same settings as the default tier otherwise.
+services:
+  app:
+    image: bw/app:${APP_TAG:-v1}
+    environment:
+      DATABASE_URL: postgresql://bench:bench@${VM_A}:5432/bench
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

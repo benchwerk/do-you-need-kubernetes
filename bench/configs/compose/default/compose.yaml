@@ -1,0 +1,25 @@
+# Compose, default tier: what a newcomer writes. Restart policy set (the common advice), no health checks.
+# Update: APP_TAG=v2 docker compose up -d
+services:
+  db:
+    image: ${POSTGRES_IMAGE}
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: bench
+    volumes:
+      - pgdata:/var/lib/postgresql
+    restart: unless-stopped
+
+  app:
+    image: bw/app:${APP_TAG:-v1}
+    environment:
+      DATABASE_URL: postgresql://bench:bench@db:5432/bench
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  pgdata:

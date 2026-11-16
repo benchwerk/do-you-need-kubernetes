@@ -1,0 +1,2262 @@
+{
+ "study": "do-you-need-kubernetes",
+ "generated_by": "analysis/analyze.py",
+ "machines": "x86-vm-a/b: Hyper-V VMs, 2 vCPU, 4 GB; x86-vm-c client (methodology.md)",
+ "T1": {
+  "none": {
+   "platform": {
+    "folder": "2026-11-15_x86-vm-a_none-t1-platform",
+    "mem_used_mib": {
+     "runs": [
+      434.9,
+      417.6,
+      410.9,
+      415.0,
+      398.2
+     ],
+     "n": 5,
+     "median": 415.0,
+     "min": 398.2,
+     "max": 434.9
+    },
+    "cpu_pct_of_one_core": {
+     "runs": [
+      1.65,
+      1.88,
+      1.89,
+      1.75,
+      1.8
+     ],
+     "n": 5,
+     "median": 1.8,
+     "min": 1.65,
+     "max": 1.89
+    },
+    "samples_per_run": [
+     300,
+     300,
+     300,
+     300,
+     300
+    ],
+    "cgroup_mib_median_top": {
+     "system.slice": 193.1,
+     "system.slice/systemd-journald.service": 22.3,
+     "system.slice/multipathd.service": 21.9,
+     "user.slice": 15.8,
+     "system.slice/systemd-udevd.service": 10.4,
+     "system.slice/ModemManager.service": 8.2,
+     "system.slice/udisks2.service": 8.2,
+     "system.slice/systemd-resolved.service": 7.2,
+     "system.slice/ssh.service": 5.0,
+     "system.slice/rsyslog.service": 3.2,
+     "system.slice/systemd-networkd.service": 3.2,
+     "system.slice/dbus.service": 1.9
+    }
+   }
+  },
+  "compose": {
+   "platform": {
+    "folder": "2026-11-15_x86-vm-a_compose-t1-platform",
+    "mem_used_mib": {
+     "runs": [
+      451.2,
+      438.7,
+      442.0,
+      439.0,
+      437.2
+     ],
+     "n": 5,
+     "median": 439.0,
+     "min": 437.2,
+     "max": 451.2
+    },
+    "cpu_pct_of_one_core": {
+     "runs": [
+      1.95,
+      2.6,
+      1.91,
+      1.96,
+      1.97
+     ],
+     "n": 5,
+     "median": 1.96,
+     "min": 1.91,
+     "max": 2.6
+    },
+    "samples_per_run": [
+     300,
+     300,
+     300,
+     300,
+     300
+    ],
+    "cgroup_mib_median_top": {
+     "system.slice": 361.8,
+     "system.slice/docker.service": 117.7,
+     "user.slice": 109.3,
+     "system.slice/containerd.service": 49.9,
+     "system.slice/cloud-init-local.service": 24.8,
+     "system.slice/systemd-journald.service": 22.0,
+     "system.slice/multipathd.service": 21.9,
+     "system.slice/systemd-udevd.service": 9.9,
+     "system.slice/ModemManager.service": 8.2,
+     "system.slice/udisks2.service": 8.2,
+     "system.slice/ssh.service": 5.0,
+     "system.slice/systemd-resolved.service": 4.8
+    }
+   },
+   "app": {
+    "folder": "2026-11-15_x86-vm-a_compose-t1-app",
+    "mem_used_mib": {
+     "runs": [
+      502.5,
+      501.9,
+      500.3,
+      518.1,
+      501.7
+     ],
+     "n": 5,
+     "median": 501.9,
+     "min": 500.3,
+     "max": 518.1
+    },
+    "cpu_pct_of_one_core": {
+     "runs": [
+      2.2,
+      2.25,
+      1.97,
+      2.27,
+      2.17
+     ],
+     "n": 5,
+     "median": 2.2,
+     "min": 1.97,
+     "max": 2.27
+    },
+    "samples_per_run": [
+     300,
+     300,
+     300,
+     300,
+     300
+    ],
+    "cgroup_mib_median_top": {
+     "system.slice": 515.4,
+     "system.slice/docker.service": 128.5,
+     "user.slice": 109.9,
+     "system.slice/containerd.service": 69.4,
+     "system.slice/docker-bcee00c8bc7421b089debaadfec7c0eab10158d9b7a51727d8c4ae98ae6252f3.scope": 64.8,
+     "system.slice/docker-77ef737dabed0e9e72c91adc46dc21c42992e37c977666ac01cbc9370b965459.scope": 53.3,
+     "system.slice/systemd-journald.service": 22.3,
+     "system.slice/multipathd.service": 21.9,
+     "system.slice/systemd-udevd.service": 10.2,
+     "system.slice/ModemManager.service": 8.2,
+     "system.slice/udisks2.service": 8.2,
+     "system.slice/systemd-resolved.service": 7.2
+    }
+   },
+   "platform_cost_mib": 24.0,
+   "platform_cost_cpu_pct": 0.16,
+   "app_adds_mib": 62.9
+  },
+  "k3s": {
+   "platform": {
+    "folder": "2026-11-15_x86-vm-a_k3s-t1-platform",
+    "mem_used_mib": {
+     "runs": [
+      1016.8,
+      1005.8,
+      1013.8,
+      1013.9,
+      1018.3
+     ],
+     "n": 5,
+     "median": 1013.9,
+     "min": 1005.8,
+     "max": 1018.3
+    },
+    "cpu_pct_of_one_core": {
+     "runs": [
+      11.93,
+      12.01,
+      12.45,
+      12.5,
+      12.29
+     ],
+     "n": 5,
+     "median": 12.29,
+     "min": 11.93,
+     "max": 12.5
+    },
+    "samples_per_run": [
+     300,
+     300,
+     300,
+     300,
+     300
+    ],
+    "cgroup_mib_median_top": {
+     "system.slice": 1029.4,
+     "system.slice/k3s.service": 838.0,
+     "kubepods.slice": 310.8,
+     "kubepods.slice/kubepods-besteffort.slice": 169.6,
+     "kubepods.slice/kubepods-burstable.slice": 142.2,
+     "system.slice/systemd-journald.service": 23.1,
+     "system.slice/multipathd.service": 21.9,
+     "user.slice": 16.9,
+     "system.slice/systemd-udevd.service": 10.1,
+     "system.slice/ModemManager.service": 8.2,
+     "system.slice/udisks2.service": 8.2,
+     "system.slice/systemd-resolved.service": 7.2
+    }
+   },
+   "app": {
+    "folder": "2026-11-15_x86-vm-a_k3s-t1-app",
+    "mem_used_mib": {
+     "runs": [
+      1078.5,
+      1078.9,
+      1104.6,
+      1089.4,
+      1069.1
+     ],
+     "n": 5,
+     "median": 1078.9,
+     "min": 1069.1,
+     "max": 1104.6
+    },
+    "cpu_pct_of_one_core": {
+     "runs": [
+      15.37,
+      15.05,
+      15.64,
+      15.05,
+      15.17
+     ],
+     "n": 5,
+     "median": 15.17,
+     "min": 15.05,
+     "max": 15.64
+    },
+    "samples_per_run": [
+     300,
+     300,
+     300,
+     300,
+     300
+    ],
+    "cgroup_mib_median_top": {
+     "system.slice": 1056.3,
+     "system.slice/k3s.service": 856.8,
+     "kubepods.slice": 440.9,
+     "kubepods.slice/kubepods-besteffort.slice": 298.8,
+     "kubepods.slice/kubepods-burstable.slice": 142.3,
+     "system.slice/cloud-init-local.service": 24.1,
+     "system.slice/systemd-journald.service": 23.8,
+     "system.slice/multipathd.service": 21.9,
+     "user.slice": 17.2,
+     "system.slice/systemd-udevd.service": 10.8,
+     "system.slice/ModemManager.service": 8.2,
+     "system.slice/udisks2.service": 8.2
+    }
+   },
+   "platform_cost_mib": 598.9,
+   "platform_cost_cpu_pct": 10.49,
+   "app_adds_mib": 65.0,
+   "platform_cost_vs_compose": 25.0
+  },
+  "kubeadm": {
+   "platform": {
+    "folder": "2026-11-16_x86-vm-a_kubeadm-t1-platform",
+    "mem_used_mib": {
+     "runs": [
+      832.9,
+      831.1,
+      844.1,
+      841.6,
+      845.2
+     ],
+     "n": 5,
+     "median": 841.6,
+     "min": 831.1,
+     "max": 845.2
+    },
+    "cpu_pct_of_one_core": {
+     "runs": [
+      15.99,
+      15.59,
+      15.98,
+      15.3,
+      15.64
+     ],
+     "n": 5,
+     "median": 15.64,
+     "min": 15.3,
+     "max": 15.99
+    },
+    "samples_per_run": [
+     300,
+     300,
+     300,
+     300,
+     300
+    ],
+    "cgroup_mib_median_top": {
+     "kubepods.slice": 737.1,
+     "kubepods.slice/kubepods-burstable.slice": 680.9,
+     "system.slice": 442.4,
+     "system.slice/containerd.service": 151.5,
+     "kubepods.slice/kubepods-besteffort.slice": 56.2,
+     "system.slice/kubelet.service": 46.5,
+     "system.slice/cloud-init-local.service": 23.7,
+     "system.slice/systemd-journald.service": 23.6,
+     "system.slice/multipathd.service": 21.9,
+     "user.slice": 16.3,
+     "system.slice/systemd-udevd.service": 10.8,
+     "system.slice/ModemManager.service": 8.2
+    }
+   },
+   "app": {
+    "folder": "2026-11-16_x86-vm-a_kubeadm-t1-app",
+    "mem_used_mib": {
+     "runs": [
+      925.1,
+      912.8,
+      919.4,
+      903.2,
+      912.8
+     ],
+     "n": 5,
+     "median": 912.8,
+     "min": 903.2,
+     "max": 925.1
+    },
+    "cpu_pct_of_one_core": {
+     "runs": [
+      18.1,
+      18.51,
+      18.53,
+      18.21,
+      19.05
+     ],
+     "n": 5,
+     "median": 18.51,
+     "min": 18.1,
+     "max": 19.05
+    },
+    "samples_per_run": [
+     300,
+     300,
+     300,
+     300,
+     300
+    ],
+    "cgroup_mib_median_top": {
+     "kubepods.slice": 871.0,
+     "kubepods.slice/kubepods-burstable.slice": 689.9,
+     "system.slice": 466.9,
+     "kubepods.slice/kubepods-besteffort.slice": 180.7,
+     "system.slice/containerd.service": 169.5,
+     "system.slice/kubelet.service": 48.4,
+     "system.slice/systemd-journald.service": 24.1,
+     "system.slice/multipathd.service": 21.9,
+     "user.slice": 16.2,
+     "system.slice/systemd-udevd.service": 10.0,
+     "system.slice/ModemManager.service": 8.2,
+     "system.slice/udisks2.service": 8.2
+    }
+   },
+   "platform_cost_mib": 426.6,
+   "platform_cost_cpu_pct": 13.84,
+   "app_adds_mib": 71.2,
+   "platform_cost_vs_compose": 17.8
+  }
+ },
+ "T2": {
+  "db_yaml_bench_placement_lines": 5,
+  "db_yaml_probe_lines": 3,
+  "default": {
+   "compose_lines": 21,
+   "k8s_lines": 82,
+   "ratio_k8s_to_compose": 3.9,
+   "k8s_lines_like_for_like": 74,
+   "ratio_like_for_like": 3.52,
+   "compose_files": [
+    "bench/configs/compose/default/compose.yaml"
+   ],
+   "k8s_files": [
+    "bench/configs/k8s/db.yaml",
+    "bench/configs/k8s/default/app.yaml"
+   ]
+  },
+  "best": {
+   "compose_lines": 47,
+   "k8s_lines": 102,
+   "ratio_k8s_to_compose": 2.17,
+   "k8s_lines_like_for_like": 97,
+   "ratio_like_for_like": 2.06,
+   "compose_files": [
+    "bench/configs/compose/best/compose.yaml"
+   ],
+   "k8s_files": [
+    "bench/configs/k8s/db.yaml",
+    "bench/configs/k8s/best/app.yaml"
+   ]
+  },
+  "tuned_patch_lines": 6
+ },
+ "T3": {
+  "compose": {
+   "folder": "2026-11-15_x86-vm-a_compose-t3-default",
+   "back_after_s_by_kill": {
+    "1": {
+     "runs": [
+      1.25,
+      0.45,
+      0.46,
+      0.44,
+      0.44
+     ],
+     "n": 5,
+     "median": 0.45,
+     "min": 0.44,
+     "max": 1.25
+    },
+    "2": {
+     "runs": [
+      0.54,
+      0.56,
+      0.54,
+      0.56,
+      0.57
+     ],
+     "n": 5,
+     "median": 0.56,
+     "min": 0.54,
+     "max": 0.57
+    },
+    "3": {
+     "runs": [
+      1.54,
+      0.77,
+      0.74,
+      1.57,
+      0.76
+     ],
+     "n": 5,
+     "median": 0.77,
+     "min": 0.74,
+     "max": 1.57
+    },
+    "4": {
+     "runs": [
+      1.22,
+      1.16,
+      1.12,
+      1.16,
+      1.16
+     ],
+     "n": 5,
+     "median": 1.16,
+     "min": 1.12,
+     "max": 1.22
+    },
+    "5": {
+     "runs": [
+      2.0,
+      1.97,
+      1.92,
+      1.95,
+      2.76
+     ],
+     "n": 5,
+     "median": 1.97,
+     "min": 1.92,
+     "max": 2.76
+    }
+   },
+   "wait_loop_s_by_kill": {
+    "1": {
+     "runs": [
+      0.49,
+      0.48,
+      0.49,
+      0.48,
+      0.48
+     ],
+     "n": 5,
+     "median": 0.48,
+     "min": 0.48,
+     "max": 0.49
+    },
+    "2": {
+     "runs": [
+      0.68,
+      0.68,
+      0.7,
+      0.68,
+      0.68
+     ],
+     "n": 5,
+     "median": 0.68,
+     "min": 0.68,
+     "max": 0.7
+    },
+    "3": {
+     "runs": [
+      0.92,
+      0.9,
+      0.89,
+      0.89,
+      0.89
+     ],
+     "n": 5,
+     "median": 0.89,
+     "min": 0.89,
+     "max": 0.92
+    },
+    "4": {
+     "runs": [
+      1.3,
+      1.29,
+      1.29,
+      1.3,
+      1.3
+     ],
+     "n": 5,
+     "median": 1.3,
+     "min": 1.29,
+     "max": 1.3
+    },
+    "5": {
+     "runs": [
+      2.1,
+      2.11,
+      2.1,
+      2.09,
+      2.1
+     ],
+     "n": 5,
+     "median": 2.1,
+     "min": 2.09,
+     "max": 2.11
+    }
+   },
+   "kills_logged": 25
+  },
+  "k3s": {
+   "folder": "2026-11-16_x86-vm-a_k3s-t3-default",
+   "back_after_s_by_kill": {
+    "1": {
+     "runs": [
+      1.86,
+      2.44,
+      2.13,
+      2.46,
+      1.76
+     ],
+     "n": 5,
+     "median": 2.13,
+     "min": 1.76,
+     "max": 2.46
+    },
+    "2": {
+     "runs": [
+      11.27,
+      14.45,
+      11.46,
+      13.26,
+      15.18
+     ],
+     "n": 5,
+     "median": 13.26,
+     "min": 11.27,
+     "max": 15.18
+    },
+    "3": {
+     "runs": [
+      29.68,
+      28.79,
+      26.19,
+      25.75,
+      31.4
+     ],
+     "n": 5,
+     "median": 28.79,
+     "min": 25.75,
+     "max": 31.4
+    },
+    "4": {
+     "runs": [
+      49.07,
+      58.42,
+      52.27,
+      58.59,
+      59.14
+     ],
+     "n": 5,
+     "median": 58.42,
+     "min": 49.07,
+     "max": 59.14
+    },
+    "5": {
+     "runs": [
+      87.31,
+      82.83,
+      87.33,
+      83.52,
+      85.5
+     ],
+     "n": 5,
+     "median": 85.5,
+     "min": 82.83,
+     "max": 87.33
+    }
+   },
+   "wait_loop_s_by_kill": {
+    "1": {
+     "runs": [
+      2.1,
+      2.69,
+      2.29,
+      2.71,
+      2.08
+     ],
+     "n": 5,
+     "median": 2.29,
+     "min": 2.08,
+     "max": 2.71
+    },
+    "2": {
+     "runs": [
+      11.92,
+      14.54,
+      12.3,
+      13.5,
+      14.91
+     ],
+     "n": 5,
+     "median": 13.5,
+     "min": 11.92,
+     "max": 14.91
+    },
+    "3": {
+     "runs": [
+      29.96,
+      29.34,
+      26.93,
+      25.18,
+      31.76
+     ],
+     "n": 5,
+     "median": 29.34,
+     "min": 25.18,
+     "max": 31.76
+    },
+    "4": {
+     "runs": [
+      50.01,
+      58.43,
+      52.19,
+      58.02,
+      60.0
+     ],
+     "n": 5,
+     "median": 58.02,
+     "min": 50.01,
+     "max": 60.0
+    },
+    "5": {
+     "runs": [
+      87.85,
+      82.86,
+      87.64,
+      83.05,
+      86.06
+     ],
+     "n": 5,
+     "median": 86.06,
+     "min": 82.86,
+     "max": 87.85
+    }
+   },
+   "kills_logged": 25
+  },
+  "kubeadm": {
+   "folder": "2026-11-16_x86-vm-a_kubeadm-t3-default",
+   "back_after_s_by_kill": {
+    "1": {
+     "runs": [
+      2.04,
+      2.05,
+      1.65,
+      2.44,
+      1.83
+     ],
+     "n": 5,
+     "median": 2.04,
+     "min": 1.65,
+     "max": 2.44
+    },
+    "2": {
+     "runs": [
+      12.18,
+      14.77,
+      12.18,
+      12.25,
+      13.28
+     ],
+     "n": 5,
+     "median": 12.25,
+     "min": 12.18,
+     "max": 14.77
+    },
+    "3": {
+     "runs": [
+      22.2,
+      25.9,
+      26.99,
+      27.99,
+      23.68
+     ],
+     "n": 5,
+     "median": 25.9,
+     "min": 22.2,
+     "max": 27.99
+    },
+    "4": {
+     "runs": [
+      57.15,
+      54.46,
+      58.23,
+      50.86,
+      54.25
+     ],
+     "n": 5,
+     "median": 54.46,
+     "min": 50.86,
+     "max": 58.23
+    },
+    "5": {
+     "runs": [
+      84.99,
+      84.9,
+      83.93,
+      82.08,
+      90.41
+     ],
+     "n": 5,
+     "median": 84.9,
+     "min": 82.08,
+     "max": 90.41
+    }
+   },
+   "wait_loop_s_by_kill": {
+    "1": {
+     "runs": [
+      2.28,
+      2.29,
+      1.88,
+      2.7,
+      2.09
+     ],
+     "n": 5,
+     "median": 2.28,
+     "min": 1.88,
+     "max": 2.7
+    },
+    "2": {
+     "runs": [
+      12.3,
+      14.9,
+      12.32,
+      12.3,
+      13.51
+     ],
+     "n": 5,
+     "median": 12.32,
+     "min": 12.3,
+     "max": 14.9
+    },
+    "3": {
+     "runs": [
+      22.53,
+      25.93,
+      26.74,
+      28.13,
+      23.31
+     ],
+     "n": 5,
+     "median": 25.93,
+     "min": 22.53,
+     "max": 28.13
+    },
+    "4": {
+     "runs": [
+      56.58,
+      53.99,
+      58.02,
+      51.39,
+      54.59
+     ],
+     "n": 5,
+     "median": 54.59,
+     "min": 51.39,
+     "max": 58.02
+    },
+    "5": {
+     "runs": [
+      85.05,
+      85.85,
+      84.84,
+      81.46,
+      90.85
+     ],
+     "n": 5,
+     "median": 85.05,
+     "min": 81.46,
+     "max": 90.85
+    }
+   },
+   "kills_logged": 25
+  }
+ },
+ "T4": {
+  "compose": {
+   "folder": "2026-11-15_x86-vm-a_compose-t4-default",
+   "ssh_after_reset_s": {
+    "runs": [
+     9.3,
+     8.6,
+     9.2,
+     10.1,
+     10.2
+    ],
+    "n": 5,
+    "median": 9.3,
+    "min": 8.6,
+    "max": 10.2
+   },
+   "answered_after_reset_s": {
+    "runs": [
+     9.4,
+     8.6,
+     9.3,
+     10.2,
+     10.3
+    ],
+    "n": 5,
+    "median": 9.4,
+    "min": 8.6,
+    "max": 10.3
+   },
+   "app_after_ssh_s": {
+    "runs": [
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.1
+    ],
+    "n": 5,
+    "median": 0.1,
+    "min": 0.1,
+    "max": 0.1
+   }
+  },
+  "k3s": {
+   "folder": "2026-11-16_x86-vm-a_k3s-t4-default",
+   "ssh_after_reset_s": {
+    "runs": [
+     9.0,
+     9.2,
+     10.2,
+     8.8,
+     10.4
+    ],
+    "n": 5,
+    "median": 9.2,
+    "min": 8.8,
+    "max": 10.4
+   },
+   "answered_after_reset_s": {
+    "runs": [
+     25.7,
+     30.4,
+     21.5,
+     26.0,
+     29.9
+    ],
+    "n": 5,
+    "median": 26.0,
+    "min": 21.5,
+    "max": 30.4
+   },
+   "app_after_ssh_s": {
+    "runs": [
+     16.7,
+     21.1,
+     11.3,
+     17.1,
+     19.5
+    ],
+    "n": 5,
+    "median": 17.1,
+    "min": 11.3,
+    "max": 21.1
+   }
+  },
+  "kubeadm": {
+   "folder": "2026-11-16_x86-vm-a_kubeadm-t4-default",
+   "ssh_after_reset_s": {
+    "runs": [
+     9.4,
+     9.2,
+     9.4,
+     9.2,
+     10.5
+    ],
+    "n": 5,
+    "median": 9.4,
+    "min": 9.2,
+    "max": 10.5
+   },
+   "answered_after_reset_s": {
+    "runs": [
+     43.9,
+     44.7,
+     43.1,
+     44.2,
+     41.1
+    ],
+    "n": 5,
+    "median": 43.9,
+    "min": 41.1,
+    "max": 44.7
+   },
+   "app_after_ssh_s": {
+    "runs": [
+     34.5,
+     35.4,
+     33.7,
+     35.0,
+     30.7
+    ],
+    "n": 5,
+    "median": 34.5,
+    "min": 30.7,
+    "max": 35.4
+   }
+  }
+ },
+ "T5": {
+  "compose": {
+   "default": {
+    "folder": "2026-11-15_x86-vm-a_compose-t5-default",
+    "requests_per_run": [
+     3000,
+     3000,
+     3000,
+     3000,
+     3000
+    ],
+    "failed_requests": {
+     "runs": [
+      24,
+      24,
+      24,
+      23,
+      25
+     ],
+     "n": 5,
+     "median": 24,
+     "min": 23,
+     "max": 25
+    },
+    "longest_without_success_s": {
+     "runs": [
+      0.26,
+      0.5,
+      0.28,
+      0.26,
+      0.52
+     ],
+     "n": 5,
+     "median": 0.28,
+     "min": 0.26,
+     "max": 0.52
+    },
+    "viewer_curl_failures": {
+     "runs": [
+      4,
+      5,
+      5,
+      5,
+      5
+     ],
+     "n": 5,
+     "median": 5,
+     "min": 4,
+     "max": 5
+    },
+    "viewer_curl_checks_per_run": [
+     515,
+     512,
+     514,
+     514,
+     513
+    ],
+    "update_command_s": {
+     "runs": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ],
+     "n": 5,
+     "median": 0.5,
+     "min": 0.5,
+     "max": 0.5
+    },
+    "serving_v2_at_end_every_run": true
+   },
+   "best": {
+    "folder": "2026-11-15_x86-vm-a_compose-t5-best",
+    "requests_per_run": [
+     3000,
+     3000,
+     3000,
+     3000,
+     3000
+    ],
+    "failed_requests": {
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "n": 5,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "longest_without_success_s": {
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n": 5,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "viewer_curl_failures": {
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "n": 5,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "viewer_curl_checks_per_run": [
+     415,
+     416,
+     415,
+     415,
+     415
+    ],
+    "update_command_s": {
+     "runs": [
+      12.7,
+      12.7,
+      12.7,
+      12.8,
+      12.7
+     ],
+     "n": 5,
+     "median": 12.7,
+     "min": 12.7,
+     "max": 12.8
+    },
+    "serving_v2_at_end_every_run": true
+   }
+  },
+  "k3s": {
+   "default": {
+    "folder": "2026-11-16_x86-vm-a_k3s-t5-default",
+    "requests_per_run": [
+     3000,
+     3000,
+     3000,
+     3000,
+     3000
+    ],
+    "failed_requests": {
+     "runs": [
+      32,
+      31,
+      33,
+      34,
+      36
+     ],
+     "n": 5,
+     "median": 33,
+     "min": 31,
+     "max": 36
+    },
+    "longest_without_success_s": {
+     "runs": [
+      0.26,
+      0.3,
+      0.32,
+      0.26,
+      0.24
+     ],
+     "n": 5,
+     "median": 0.26,
+     "min": 0.24,
+     "max": 0.32
+    },
+    "viewer_curl_failures": {
+     "runs": [
+      3,
+      4,
+      4,
+      5,
+      3
+     ],
+     "n": 5,
+     "median": 4,
+     "min": 3,
+     "max": 5
+    },
+    "viewer_curl_checks_per_run": [
+     478,
+     478,
+     479,
+     463,
+     496
+    ],
+    "update_command_s": {
+     "runs": [
+      0.8,
+      0.7,
+      0.7,
+      0.7,
+      0.7
+     ],
+     "n": 5,
+     "median": 0.7,
+     "min": 0.7,
+     "max": 0.8
+    },
+    "serving_v2_at_end_every_run": true
+   },
+   "best": {
+    "folder": "2026-11-16_x86-vm-a_k3s-t5-best",
+    "requests_per_run": [
+     3000,
+     3000,
+     3000,
+     3000,
+     3000
+    ],
+    "failed_requests": {
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "n": 5,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "longest_without_success_s": {
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n": 5,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "viewer_curl_failures": {
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "n": 5,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "viewer_curl_checks_per_run": [
+     513,
+     510,
+     510,
+     512,
+     511
+    ],
+    "update_command_s": {
+     "runs": [
+      2.8,
+      3.0,
+      2.1,
+      2.4,
+      2.0
+     ],
+     "n": 5,
+     "median": 2.4,
+     "min": 2.0,
+     "max": 3.0
+    },
+    "serving_v2_at_end_every_run": true
+   }
+  },
+  "kubeadm": {
+   "default": {
+    "folder": "2026-11-16_x86-vm-a_kubeadm-t5-default",
+    "requests_per_run": [
+     3000,
+     3000,
+     3000,
+     3000,
+     3000
+    ],
+    "failed_requests": {
+     "runs": [
+      42,
+      19,
+      38,
+      43,
+      47
+     ],
+     "n": 5,
+     "median": 42,
+     "min": 19,
+     "max": 47
+    },
+    "longest_without_success_s": {
+     "runs": [
+      0.34,
+      0.36,
+      0.34,
+      0.34,
+      0.42
+     ],
+     "n": 5,
+     "median": 0.34,
+     "min": 0.34,
+     "max": 0.42
+    },
+    "viewer_curl_failures": {
+     "runs": [
+      5,
+      3,
+      4,
+      5,
+      4
+     ],
+     "n": 5,
+     "median": 4,
+     "min": 3,
+     "max": 5
+    },
+    "viewer_curl_checks_per_run": [
+     443,
+     513,
+     479,
+     458,
+     477
+    ],
+    "update_command_s": {
+     "runs": [
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7
+     ],
+     "n": 5,
+     "median": 0.7,
+     "min": 0.7,
+     "max": 0.7
+    },
+    "serving_v2_at_end_every_run": true
+   },
+   "best": {
+    "folder": "2026-11-16_x86-vm-a_kubeadm-t5-best",
+    "requests_per_run": [
+     3000,
+     3000,
+     3000,
+     3000,
+     3000
+    ],
+    "failed_requests": {
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "n": 5,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "longest_without_success_s": {
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "n": 5,
+     "median": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "viewer_curl_failures": {
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "n": 5,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "viewer_curl_checks_per_run": [
+     509,
+     510,
+     511,
+     510,
+     510
+    ],
+    "update_command_s": {
+     "runs": [
+      2.0,
+      2.4,
+      2.8,
+      2.0,
+      2.4
+     ],
+     "n": 5,
+     "median": 2.4,
+     "min": 2.0,
+     "max": 2.8
+    },
+    "serving_v2_at_end_every_run": true
+   }
+  }
+ },
+ "T6": {
+  "compose": {
+   "default": {
+    "folder": "2026-11-15_x86-vm-ab_compose-t6-default",
+    "requests_per_run": [
+     18500,
+     18500,
+     18500,
+     18500,
+     18500
+    ],
+    "failed_requests": {
+     "runs": [
+      12378,
+      12375,
+      12373,
+      12402,
+      12402
+     ],
+     "n": 5,
+     "median": 12378,
+     "min": 12373,
+     "max": 12402
+    },
+    "failed_pct": {
+     "runs": [
+      66.9,
+      66.9,
+      66.9,
+      67.0,
+      67.0
+     ],
+     "n": 5,
+     "median": 66.9,
+     "min": 66.9,
+     "max": 67.0
+    },
+    "longest_without_success_s": {
+     "runs": [
+      247.0,
+      246.9,
+      246.9,
+      247.4,
+      247.4
+     ],
+     "n": 5,
+     "median": 247.0,
+     "min": 246.9,
+     "max": 247.4
+    },
+    "last_failure_after_cut_s": {
+     "runs": [
+      247.1,
+      247.1,
+      247.0,
+      247.6,
+      247.6
+     ],
+     "n": 5,
+     "median": 247.1,
+     "min": 247.0,
+     "max": 247.6
+    },
+    "failed_after_power_on": {
+     "runs": [
+      286,
+      291,
+      292,
+      319,
+      320
+     ],
+     "n": 5,
+     "median": 292,
+     "min": 286,
+     "max": 320
+    },
+    "machine_off_s": {
+     "runs": [
+      241.0,
+      241.0,
+      241.0,
+      241.0,
+      241.0
+     ],
+     "n": 5,
+     "median": 241.0,
+     "min": 241.0,
+     "max": 241.0
+    },
+    "heavy_failure_until_s": {
+     "runs": [
+      250,
+      250,
+      245,
+      250,
+      250
+     ],
+     "n": 5,
+     "median": 250,
+     "min": 245,
+     "max": 250
+    },
+    "answering_after_power_on_s": {
+     "runs": [
+      5.8,
+      5.9,
+      5.9,
+      6.4,
+      6.5
+     ],
+     "n": 5,
+     "median": 5.9,
+     "min": 5.8,
+     "max": 6.5
+    },
+    "recovered_before_power_on_runs": 0
+   }
+  },
+  "k3s": {
+   "default": {
+    "folder": "2026-11-16_x86-vm-ab_k3s-t6-default",
+    "requests_per_run": [
+     36500,
+     36500,
+     36500,
+     36500,
+     36500
+    ],
+    "failed_requests": {
+     "runs": [
+      17365,
+      17586,
+      17572,
+      17553,
+      17537
+     ],
+     "n": 5,
+     "median": 17553,
+     "min": 17365,
+     "max": 17586
+    },
+    "failed_pct": {
+     "runs": [
+      47.6,
+      48.2,
+      48.1,
+      48.1,
+      48.0
+     ],
+     "n": 5,
+     "median": 48.1,
+     "min": 47.6,
+     "max": 48.2
+    },
+    "longest_without_success_s": {
+     "runs": [
+      347.3,
+      351.7,
+      351.4,
+      351.0,
+      350.7
+     ],
+     "n": 5,
+     "median": 351.0,
+     "min": 347.3,
+     "max": 351.7
+    },
+    "last_failure_after_cut_s": {
+     "runs": [
+      346.9,
+      352.3,
+      351.2,
+      351.6,
+      350.5
+     ],
+     "n": 5,
+     "median": 351.2,
+     "min": 346.9,
+     "max": 352.3
+    },
+    "failed_after_power_on": {
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "n": 5,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "machine_off_s": {
+     "runs": [
+      601.0,
+      601.0,
+      601.0,
+      601.0,
+      601.0
+     ],
+     "n": 5,
+     "median": 601.0,
+     "min": 601.0,
+     "max": 601.0
+    },
+    "heavy_failure_until_s": {
+     "runs": [
+      345,
+      350,
+      350,
+      350,
+      350
+     ],
+     "n": 5,
+     "median": 350,
+     "min": 345,
+     "max": 350
+    },
+    "answering_after_power_on_s": {
+     "runs": [],
+     "n": 0
+    },
+    "recovered_before_power_on_runs": 5,
+    "placement_before_cut": [
+     [
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-b"
+     ]
+    ]
+   },
+   "best": {
+    "folder": "2026-11-16_x86-vm-ab_k3s-t6-best",
+    "requests_per_run": [
+     36500,
+     36500,
+     36500,
+     36500,
+     36500
+    ],
+    "failed_requests": {
+     "runs": [
+      1698,
+      1552,
+      1437,
+      1602,
+      1461
+     ],
+     "n": 5,
+     "median": 1552,
+     "min": 1437,
+     "max": 1698
+    },
+    "failed_pct": {
+     "runs": [
+      4.7,
+      4.3,
+      3.9,
+      4.4,
+      4.0
+     ],
+     "n": 5,
+     "median": 4.3,
+     "min": 3.9,
+     "max": 4.7
+    },
+    "longest_without_success_s": {
+     "runs": [
+      0.2,
+      0.3,
+      0.2,
+      0.2,
+      0.2
+     ],
+     "n": 5,
+     "median": 0.2,
+     "min": 0.2,
+     "max": 0.3
+    },
+    "last_failure_after_cut_s": {
+     "runs": [
+      162.4,
+      155.3,
+      152.6,
+      145.3,
+      137.8
+     ],
+     "n": 5,
+     "median": 152.6,
+     "min": 137.8,
+     "max": 162.4
+    },
+    "failed_after_power_on": {
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "n": 5,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "machine_off_s": {
+     "runs": [
+      601.0,
+      601.0,
+      601.0,
+      604.0,
+      601.0
+     ],
+     "n": 5,
+     "median": 601.0,
+     "min": 601.0,
+     "max": 604.0
+    },
+    "heavy_failure_until_s": {
+     "runs": [
+      45,
+      45,
+      40,
+      40,
+      45
+     ],
+     "n": 5,
+     "median": 45,
+     "min": 40,
+     "max": 45
+    },
+    "answering_after_power_on_s": {
+     "runs": [],
+     "n": 0
+    },
+    "recovered_before_power_on_runs": 5,
+    "placement_before_cut": [
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ]
+    ]
+   },
+   "tuned": {
+    "folder": "2026-11-16_x86-vm-ab_k3s-t6-tuned",
+    "requests_per_run": [
+     36500,
+     36500,
+     36500,
+     36500,
+     36500
+    ],
+    "failed_requests": {
+     "runs": [
+      1502,
+      1661,
+      1590,
+      1608,
+      1622
+     ],
+     "n": 5,
+     "median": 1608,
+     "min": 1502,
+     "max": 1661
+    },
+    "failed_pct": {
+     "runs": [
+      4.1,
+      4.6,
+      4.4,
+      4.4,
+      4.4
+     ],
+     "n": 5,
+     "median": 4.4,
+     "min": 4.1,
+     "max": 4.6
+    },
+    "longest_without_success_s": {
+     "runs": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ],
+     "n": 5,
+     "median": 0.2,
+     "min": 0.2,
+     "max": 0.2
+    },
+    "last_failure_after_cut_s": {
+     "runs": [
+      156.1,
+      153.5,
+      132.4,
+      138.2,
+      145.8
+     ],
+     "n": 5,
+     "median": 145.8,
+     "min": 132.4,
+     "max": 156.1
+    },
+    "failed_after_power_on": {
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "n": 5,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "machine_off_s": {
+     "runs": [
+      601.0,
+      601.0,
+      601.0,
+      601.0,
+      601.0
+     ],
+     "n": 5,
+     "median": 601.0,
+     "min": 601.0,
+     "max": 601.0
+    },
+    "heavy_failure_until_s": {
+     "runs": [
+      40,
+      45,
+      45,
+      40,
+      45
+     ],
+     "n": 5,
+     "median": 45,
+     "min": 40,
+     "max": 45
+    },
+    "answering_after_power_on_s": {
+     "runs": [],
+     "n": 0
+    },
+    "recovered_before_power_on_runs": 5,
+    "placement_before_cut": [
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ]
+    ]
+   }
+  },
+  "kubeadm": {
+   "default": {
+    "folder": "2026-11-16_x86-vm-ab_kubeadm-t6-default",
+    "requests_per_run": [
+     36500,
+     36500,
+     36500,
+     36500,
+     36500
+    ],
+    "failed_requests": {
+     "runs": [
+      17484,
+      17214,
+      17450,
+      17435,
+      17425
+     ],
+     "n": 5,
+     "median": 17435,
+     "min": 17214,
+     "max": 17484
+    },
+    "failed_pct": {
+     "runs": [
+      47.9,
+      47.2,
+      47.8,
+      47.8,
+      47.7
+     ],
+     "n": 5,
+     "median": 47.8,
+     "min": 47.2,
+     "max": 47.9
+    },
+    "longest_without_success_s": {
+     "runs": [
+      349.7,
+      344.3,
+      349.0,
+      348.7,
+      348.5
+     ],
+     "n": 5,
+     "median": 348.7,
+     "min": 344.3,
+     "max": 349.7
+    },
+    "last_failure_after_cut_s": {
+     "runs": [
+      349.8,
+      344.8,
+      349.5,
+      348.2,
+      348.6
+     ],
+     "n": 5,
+     "median": 348.6,
+     "min": 344.8,
+     "max": 349.8
+    },
+    "failed_after_power_on": {
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "n": 5,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "machine_off_s": {
+     "runs": [
+      601.0,
+      601.0,
+      601.0,
+      601.0,
+      601.0
+     ],
+     "n": 5,
+     "median": 601.0,
+     "min": 601.0,
+     "max": 601.0
+    },
+    "heavy_failure_until_s": {
+     "runs": [
+      350,
+      345,
+      350,
+      350,
+      350
+     ],
+     "n": 5,
+     "median": 350,
+     "min": 345,
+     "max": 350
+    },
+    "answering_after_power_on_s": {
+     "runs": [],
+     "n": 0
+    },
+    "recovered_before_power_on_runs": 5,
+    "placement_before_cut": [
+     [
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-b"
+     ]
+    ]
+   },
+   "best": {
+    "folder": "2026-11-16_x86-vm-ab_kubeadm-t6-best",
+    "requests_per_run": [
+     36500,
+     36500,
+     36500,
+     36500,
+     36500
+    ],
+    "failed_requests": {
+     "runs": [
+      1612,
+      1558,
+      1708,
+      1543,
+      1727
+     ],
+     "n": 5,
+     "median": 1612,
+     "min": 1543,
+     "max": 1727
+    },
+    "failed_pct": {
+     "runs": [
+      4.4,
+      4.3,
+      4.7,
+      4.2,
+      4.7
+     ],
+     "n": 5,
+     "median": 4.4,
+     "min": 4.2,
+     "max": 4.7
+    },
+    "longest_without_success_s": {
+     "runs": [
+      0.3,
+      0.3,
+      0.2,
+      0.3,
+      0.3
+     ],
+     "n": 5,
+     "median": 0.3,
+     "min": 0.2,
+     "max": 0.3
+    },
+    "last_failure_after_cut_s": {
+     "runs": [
+      154.5,
+      149.1,
+      157.3,
+      119.7,
+      141.0
+     ],
+     "n": 5,
+     "median": 149.1,
+     "min": 119.7,
+     "max": 157.3
+    },
+    "failed_after_power_on": {
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "n": 5,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "machine_off_s": {
+     "runs": [
+      601.0,
+      601.0,
+      601.0,
+      601.0,
+      604.0
+     ],
+     "n": 5,
+     "median": 601.0,
+     "min": 601.0,
+     "max": 604.0
+    },
+    "heavy_failure_until_s": {
+     "runs": [
+      45,
+      45,
+      50,
+      50,
+      45
+     ],
+     "n": 5,
+     "median": 45,
+     "min": 45,
+     "max": 50
+    },
+    "answering_after_power_on_s": {
+     "runs": [],
+     "n": 0
+    },
+    "recovered_before_power_on_runs": 5,
+    "placement_before_cut": [
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ]
+    ]
+   },
+   "tuned": {
+    "folder": "2026-11-16_x86-vm-ab_kubeadm-t6-tuned",
+    "requests_per_run": [
+     36500,
+     36500,
+     36500,
+     36500,
+     36500
+    ],
+    "failed_requests": {
+     "runs": [
+      1300,
+      1518,
+      1621,
+      1794,
+      1613
+     ],
+     "n": 5,
+     "median": 1613,
+     "min": 1300,
+     "max": 1794
+    },
+    "failed_pct": {
+     "runs": [
+      3.6,
+      4.2,
+      4.4,
+      4.9,
+      4.4
+     ],
+     "n": 5,
+     "median": 4.4,
+     "min": 3.6,
+     "max": 4.9
+    },
+    "longest_without_success_s": {
+     "runs": [
+      0.2,
+      0.2,
+      0.3,
+      0.2,
+      0.2
+     ],
+     "n": 5,
+     "median": 0.2,
+     "min": 0.2,
+     "max": 0.3
+    },
+    "last_failure_after_cut_s": {
+     "runs": [
+      134.0,
+      164.9,
+      131.6,
+      154.9,
+      155.2
+     ],
+     "n": 5,
+     "median": 154.9,
+     "min": 131.6,
+     "max": 164.9
+    },
+    "failed_after_power_on": {
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "n": 5,
+     "median": 0,
+     "min": 0,
+     "max": 0
+    },
+    "machine_off_s": {
+     "runs": [
+      601.0,
+      602.0,
+      601.0,
+      601.0,
+      601.0
+     ],
+     "n": 5,
+     "median": 601.0,
+     "min": 601.0,
+     "max": 602.0
+    },
+    "heavy_failure_until_s": {
+     "runs": [
+      40,
+      50,
+      45,
+      50,
+      50
+     ],
+     "n": 5,
+     "median": 50,
+     "min": 40,
+     "max": 50
+    },
+    "answering_after_power_on_s": {
+     "runs": [],
+     "n": 0
+    },
+    "recovered_before_power_on_runs": 5,
+    "placement_before_cut": [
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ],
+     [
+      "x86-vm-a",
+      "x86-vm-b"
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{"host":"x86-vm-a","date":"2026-11-15T22:25:55Z","kernel":"6.8.0-147-generic","os":"Ubuntu 24.04.5 LTS",
+ "nproc":2,"mem_total_kb":4009268,"cgroup":"cgroup2fs",
+ "swap_kb":0,
+ "cpu":"Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+ "docker":"","compose":"",
+ "docker_rollout":"",
+ "k3s":"k3s version v1.37.2+k3s1 (f6973cb8)","kubeadm":"","kubelet":"",
+ "containerd":"","k3s_exec":"server \",
+ "images":"docker.io/bw/app:v1;docker.io/bw/app:v2;docker.io/library/postgres:18.1;docker.io/library/traefik:v3.5;docker.io/rancher/klipper-helm:v0.13.3-build20261021;docker.io/rancher/klipper-lb:v0.4.17;docker.io/rancher/local-path-provisioner:v0.0.37;docker.io/rancher/mirrored-coredns-coredns:1.14.7;docker.io/rancher/mirrored-library-traefik:3.7.15;docker.io/rancher/mirrored-metrics-server:v0.9.0;docker.io/rancher/mirrored-pause:3.10.2;"}

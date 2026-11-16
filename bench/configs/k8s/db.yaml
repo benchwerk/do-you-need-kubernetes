@@ -1,0 +1,56 @@
+# Database for both Kubernetes tiers and both distributions. Pinned to x86-vm-a (the machine that never dies in T6),
+# data on a hostPath (kubeadm has no default storage class; same on k3s for a like-for-like setup).
+# ${POSTGRES_IMAGE} is filled by tests/lib.sh (envsubst) from versions.env.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bench
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+  namespace: bench
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: db}
+  template:
+    metadata:
+      labels: {app: db}
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: x86-vm-a
+      tolerations:
+        - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+        - {key: bench/prefer-b, operator: Exists}
+      containers:
+        - name: db
+          image: ${POSTGRES_IMAGE}
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: POSTGRES_USER, value: bench}
+            - {name: POSTGRES_PASSWORD, value: bench}
+            - {name: POSTGRES_DB, value: bench}
+          ports:
+            - containerPort: 5432
+          readinessProbe:
+            exec: {command: ["pg_isready", "-U", "bench"]}
+            periodSeconds: 2
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql}
+      volumes:
+        - name: data
+          hostPath: {path: /var/lib/bw-pg, type: DirectoryOrCreate}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  namespace: bench
+spec:
+  selector: {app: db}
+  ports:
+    - port: 5432

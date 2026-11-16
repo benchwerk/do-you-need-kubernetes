@@ -1,0 +1,58 @@
+# Kubernetes, best-effort tier: what the docs recommend for updates without failed requests.
+# 2 replicas spread over the nodes, a readiness probe, a preStop sleep (native, GA since v1.34) so the pod keeps
+# serving while it is removed from the endpoints, and a rolling update that never removes a pod before its
+# replacement is ready.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  namespace: bench
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  selector:
+    matchLabels: {app: app}
+  template:
+    metadata:
+      labels: {app: app}
+    spec:
+      terminationGracePeriodSeconds: 30
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule   # ScheduleAnyway put both pods on x86-vm-b in the trial (2026-11-15)
+          nodeTaintsPolicy: Honor             # a dead node's NoSchedule/NoExecute taints drop it from the count, so a
+                                              # replacement can start on the surviving node (PreferNoSchedule ignored)
+          labelSelector:
+            matchLabels: {app: app}
+          matchLabelKeys: [pod-template-hash]   # count each ReplicaSet on its own: during a rollout the old pods
+                                                # skewed the count and both new pods landed on x86-vm-b (trial)
+      containers:
+        - name: app
+          image: bw/app:v1
+          imagePullPolicy: Never
+          env:
+            - {name: DATABASE_URL, value: "postgresql://bench:bench@db:5432/bench"}
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 1
+            timeoutSeconds: 1
+            failureThreshold: 2
+          lifecycle:
+            preStop:
+              sleep: {seconds: 5}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app
+  namespace: bench
+spec:
+  type: NodePort
+  selector: {app: app}
+  ports:
+    - {port: 8080, targetPort: 8080, nodePort: 30080}
